@@ -1,0 +1,24 @@
+{
+  "name": "rm-topo-editor",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "description": "RoboMaster 战队电控接线拓扑编辑器（RMTopo）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@antv/x6": "^2.18.1",
+    "@antv/x6-plugin-keyboard": "^2.0.0",
+    "@antv/x6-plugin-selection": "^2.0.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vue-tsc": "^2.2.10"
+  }
+}

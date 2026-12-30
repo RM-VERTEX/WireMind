@@ -1,0 +1,195 @@
+/* 全局样式与基础控件（按钮 / 输入 / 开关等）+ 主题变量（浅色 / 暗黑） */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: var(--text-1);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+#app {
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------- 主题变量 */
+:root {
+  --bg-page: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #f1f5f9;
+  --bg-active: #e8f0fe;
+  --bg-tabs: #eef1f5;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-soft: #eef2f7;
+  --text-1: #0f172a;
+  --text-2: #475569;
+  --text-3: #94a3b8;
+  --input-bg: #ffffff;
+  --accent: #2456e6;
+  --accent-soft: #e8f0fe;
+  --shadow-panel: 0 10px 30px rgba(15, 23, 42, 0.16);
+  --shadow-modal: 0 24px 70px rgba(15, 23, 42, 0.4);
+}
+
+html.dark {
+  --bg-page: #0b1220;
+  --bg-panel: #111a2c;
+  --bg-subtle: #16213a;
+  --bg-hover: #1c2942;
+  --bg-active: #1d2f57;
+  --bg-tabs: #0e1626;
+  --border: #2b3854;
+  --border-strong: #3a4a6d;
+  --border-soft: #223050;
+  --text-1: #e6ecf7;
+  --text-2: #b9c4d8;
+  --text-3: #8fa0bd;
+  --input-bg: #16213a;
+  --accent: #5b8cff;
+  --accent-soft: #1d2f57;
+  --shadow-panel: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-panel);
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--text-3);
+  color: var(--text-1);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: #1677ff;
+  border-color: #1677ff;
+  color: #ffffff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #4096ff;
+  border-color: #4096ff;
+  color: #ffffff;
+}
+.btn-danger {
+  background: var(--bg-panel);
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #ef4444;
+}
+.btn-danger-ghost {
+  background: transparent;
+  border-color: rgba(252, 165, 165, 0.6);
+  color: #fca5a5;
+}
+.btn-danger-ghost:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fecaca;
+}
+.btn-mini {
+  padding: 2px 7px;
+  font-size: 11px;
+}
+.btn-block {
+  width: 100%;
+  justify-content: center;
+}
+/* 工具栏上的按钮（深底色顶栏也适配：跟随主题变量） */
+.toolbar .btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(226, 232, 240, 0.3);
+  color: #e2e8f0;
+}
+.toolbar .btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(226, 232, 240, 0.6);
+}
+.toolbar .btn-danger-ghost {
+  color: #fda4af;
+  border-color: rgba(253, 164, 175, 0.4);
+}
+
+/* 输入 */
+.input {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text-1);
+  outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.input::placeholder {
+  color: var(--text-3);
+}
+.input:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.15);
+}
+textarea.input {
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+select.input {
+  cursor: pointer;
+}
+select.input option {
+  background: var(--input-bg);
+  color: var(--text-1);
+}
+input[type='number'].input {
+  padding: 4px 4px 4px 8px;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: #1677ff;
+  cursor: pointer;
+}
+
+/* 选中元素的「悬浮」效果（X6Editor.applySelectionVisuals 挂载该类） */
+.rm-float {
+  filter: drop-shadow(0 5px 12px rgba(37, 99, 235, 0.35));
+  cursor: move;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
